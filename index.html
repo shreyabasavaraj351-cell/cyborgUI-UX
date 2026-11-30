@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rivet Rogues: cyborg arena game (concept)</title>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#ff3b30;--blue:#2138c9;--ink:#0e1240;--sun:#ffd21f;--white:#f7f8ff;--display:"Dela Gothic One",Impact,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:18px/1.55 Barlow,system-ui,sans-serif;background:var(--blue);color:var(--white);overflow-x:hidden}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--white);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px}
+.logo,h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1}
+.logo{font-size:20px;text-decoration:none}
+nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:700}
+h1{font-size:clamp(42px,6vw,76px);text-shadow:5px 5px 0 var(--ink)}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
+p{max-width:50ch}
+.btn,.pick button{font:700 18px Barlow,system-ui,sans-serif;border:0;cursor:pointer;transform:skewX(-10deg)}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);padding:14px 28px;text-decoration:none;box-shadow:6px 6px 0 var(--ink)}
+.btn:active{box-shadow:none;translate:6px 6px}
+.btn:disabled{opacity:.45;cursor:default}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:20px 0 80px}
+.hero p{margin:22px 0 30px}
+.stage{background:var(--c);padding:20px;clip-path:polygon(12% 0,100% 0,100% 88%,88% 100%,0 100%,0 12%)}
+#bot{display:block;width:100%;height:auto;max-height:max(260px,100vh - 260px)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 12px}
+.pick button{background:var(--white);color:var(--ink);padding:10px 4px}
+.pick button[aria-pressed=true]{background:var(--sun)}
+section{padding:76px 0;scroll-margin-top:0}
+.dark{background:var(--ink)}
+.bay{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;margin-top:30px}
+h3{font-size:30px;color:var(--sun);margin-bottom:10px}
+.stat{display:grid;grid-template-columns:80px 1fr auto;gap:14px;align-items:center;margin-bottom:20px}
+.bar{height:18px;background:#343a7a;transform:skewX(-20deg)}
+.bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.stat .btn{padding:6px 16px;box-shadow:none}
+ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+li{background:var(--white);color:var(--ink);padding:26px;border-left:12px solid var(--c)}
+li h3{font-size:22px;color:var(--ink)}
+form{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}
+input{font:inherit;border:0;padding:13px 16px;flex:1 1 240px;max-width:360px;min-width:0}
+#msg{margin-top:18px;font-weight:700;min-height:1.6em}
+footer{padding:26px 0;background:var(--ink);font-size:15px}
+@media(max-width:800px){.hero,.bay,ul{grid-template-columns:1fr}}
+@media(max-width:460px){nav a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="logo" href="#top">RIVET ROGUES</a>
+<nav aria-label="Main"><a href="#upgrade">Upgrade bay</a><a href="#modes">Modes</a><a href="#join">Join the beta</a></nav></header>
+<main id="top">
+<div class="wrap hero">
+ <div><h1>Bolt on. Break out.</h1>
+  <p>Pick a cyborg fighter, tune its parts and take it into the scrapyard arena.</p>
+  <a class="btn" href="#upgrade">Upgrade your rogue</a></div>
+ <div class="stage">
+  <svg id="bot" viewBox="0 0 400 400" role="img" aria-label="Selected cyborg fighter">
+   <path d="M0 330L400 60M0 400L400 130M0 250L330 25" stroke="#fff" stroke-opacity=".25" stroke-width="14"/>
+   <g stroke="#0e1240" stroke-width="7" stroke-linejoin="round">
+    <path id="crest" class="paint" fill="#ffd21f"/>
+    <path d="M60 400L82 300L150 272H250L318 300L340 400Z" fill="#f7f8ff"/>
+    <path class="paint" fill="#ffd21f" d="M30 330L58 268L128 262L112 330ZM370 330L342 268L272 262L288 330Z"/>
+    <path d="M168 240H232V285H168Z" fill="#6c739f"/>
+    <path d="M122 110L160 76H240L278 110L270 210L228 256H172L130 210Z" fill="#f7f8ff"/>
+    <path d="M200 152H278L270 210L228 256H200Z" fill="#8a91bd"/>
+    <path d="M140 160L192 168L186 188L148 182Z" fill="#0e1240"/>
+    <circle id="eye" cx="236" cy="174" r="17" fill="#ff3b30"/>
+    <path d="M176 222H200M226 205L258 196M222 224L248 218M164 312H236L218 360H182Z" fill="#2138c9"/>
+   </g>
+  </svg>
+  <div class="pick" role="group" aria-label="Choose fighter">
+   <button data-i="0" aria-pressed="true">Volt</button><button data-i="1" aria-pressed="false">Anvil</button><button data-i="2" aria-pressed="false">Wisp</button>
+  </div>
+ </div>
+</div>
+<section id="upgrade" class="dark"><div class="wrap">
+ <h2>Upgrade bay</h2><p>Spend your parts wisely. Switching fighters keeps each build.</p>
+ <div class="bay"><div aria-live="polite"><h3 id="name"></h3><p id="about"></p><p id="left" style="margin-top:20px;font-weight:700"></p></div><div id="stats"></div></div>
+</div></section>
+<section id="modes" class="wrap"><h2>Three ways to fight</h2>
+ <ul><li><h3>Duel</h3><p>One on one, best of three rounds.</p></li><li><h3>Scrap run</h3><p>Grab parts and escape before the crusher drops.</p></li><li><h3>Crew clash</h3><p>Team up three against three and hold the core.</p></li></ul>
+</section>
+<section id="join" class="dark"><div class="wrap"><h2>Join the beta</h2><p>This is a demo form, so nothing is sent or stored.</p>
+ <form id="form"><input type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn">Join the beta</button></form><p id="msg" role="status"></p></div></section>
+</main>
+<footer><div class="wrap">Rivet Rogues is a fictional game, created as a front-end design concept.</div></footer>
+<script>
+const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s);
+const bots=[
+ {name:"Volt",about:"A quick striker with a charged left arm.",color:"#ffd21f",eye:"#ff3b30",crest:"M130 110L96 22L184 80ZM270 110L304 22L216 80Z",stats:{Power:5,Speed:8,Armor:3},left:5},
+ {name:"Anvil",about:"A heavy guard who soaks up hits.",color:"#35d07f",eye:"#ffd21f",crest:"M104 126L70 64H128L160 34H240L272 64H330L296 126Z",stats:{Power:7,Speed:3,Armor:8},left:5},
+ {name:"Wisp",about:"A scout that slips past defences.",color:"#b86bff",eye:"#35e0ff",crest:"M184 90L200 10L216 90ZM132 130L52 90L140 100ZM268 130L348 90L260 100Z",stats:{Power:4,Speed:9,Armor:4},left:5}];
+let cur=0;
+function draw(){const b=bots[cur];
+ $("#crest").setAttribute("d",b.crest);all(".paint").forEach(p=>p.setAttribute("fill",b.color));$("#eye").setAttribute("fill",b.eye);
+ $("#name").textContent=b.name;$("#about").textContent=b.about;$("#left").textContent=`Parts left: ${b.left}`;
+ $("#stats").innerHTML=Object.entries(b.stats).map(([k,v])=>`<div class="stat"><span>${k}</span><div class="bar"><i style="width:${v*10}%"></i></div><button class="btn" data-s="${k}" aria-label="Upgrade ${k}, now ${v} of 10" ${!b.left||v>=10?"disabled":""}>+</button></div>`).join("");
+ all(".pick button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.i===cur))}
+all(".pick button").forEach(x=>x.onclick=()=>{cur=+x.dataset.i;draw()});
+$("#stats").onclick=e=>{const k=e.target.dataset.s;if(!k)return;bots[cur].stats[k]++;bots[cur].left--;draw();$(`[data-s="${k}"]`).focus()};
+$("#form").onsubmit=e=>{e.preventDefault();$("#msg").textContent=`You're in, with ${bots[cur].name} as your rogue (demo only).`};
+draw();
+</script>
+</body>
+</html>
